@@ -2,7 +2,7 @@
 
 **Status:** Draft v1
 **Scope:** MVP through Phase 5
-**Companion to:** 01-PRD.md, 03-Business-Case.md, 04-UIUX-Spec.md
+**Companion to:** [PRD](PRD.md), [Business Case](Business-Case.md), [UI/UX Spec](UIUX-Spec.md)
 
 ---
 
