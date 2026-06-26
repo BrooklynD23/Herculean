@@ -206,3 +206,28 @@ This is where preference is prevented from sabotaging the program:
 4. Pattern/category-level aversion + decay + explore/exploit.
 
 Steps 1–2 are enough to ship "grade it, see less of it." 3–4 make it feel genuinely personalized.
+
+---
+
+## Adversarial Review Amendments (2026-06-26)
+
+Adopted from the adversarial review (`docs/reviews/`). Cite register IDs; deeper decisions per ADR.
+
+- **`finalScore` terms are normalized to [0,1] before weighting** (e.g. `fatigueCost/5`); the
+  ambiguous `similarity/goalFit` slash is replaced with an explicit combiner (e.g.
+  `0.5*similarity + 0.5*goalFit`); `noveltyBonus` and `measurabilityFit` ranges are defined. A test
+  asserts `w_affinity` at its cap cannot reorder a coverage-required/anchor candidate below a
+  materially-worse-fit one. [L3-8]
+- **Coverage > "never again"** precedence is stated here as well as in the substitution spec, and the
+  exclusion store distinguishes hard-exclude from coverage-auto-downgraded. See **ADR-002**. [L3-9]
+- **Grading UX:** destructive grading (e.g. "never again") is moved off the active working-set card to
+  the calm session-end summary and requires a confirm + undo; implicit signals are the primary input,
+  per the spec's own honesty that most users won't rate diligently. [L5-6]
+- **Persistence & constants** — `Technique` and `Affinity` (item/pattern/category granularity) gain
+  Prisma models; the decay function and scoring weights `w_*` move to the cited constants spec. The
+  affinity explore/exploit + decay is kept **deterministic** (heuristic, not a learned model) to stay
+  within the "rule-based, not ML" decision, or escalated via ADR-011. See **ADR-004**, **ADR-007**.
+  [L2-2, L2-13, L4-10]
+- **`phaseFit` / technique gating:** "high-fatigue technique" is defined by a numeric `fatigueModifier`
+  threshold; deload is a single rule ("never in deload", matching the enum which cannot encode it);
+  "where failure is safe" is softened to "where failure is lower-risk." [L1-11]

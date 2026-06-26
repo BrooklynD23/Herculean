@@ -160,3 +160,39 @@ The adjustment is written into the next `ProgramWeek` / `ProgramExercise` rows (
 
 ## 10. Future ML hook (not v1)
 Aggregate, anonymized outcomes (which adjustments preceded renewed progress vs. continued stalls) could later **tune the thresholds** in §4 — e.g. the RIR cutoffs or volume deltas — via offline analysis. The decision *structure* stays rule-based and explainable; ML would only calibrate constants, and only after there's enough data to be trustworthy. See Sub-Spec 04 §8.
+
+---
+
+## Adversarial Review Amendments (2026-06-26)
+
+Adopted from the adversarial review (`docs/reviews/`). Cite register IDs; deeper decisions per ADR.
+
+- **Per-muscle tree is a strict if/else-if priority chain, not independent `if`s** — evaluated in
+  precedence order (declining/over-MRV → flat&low-RIR → flat&high-RIR → improving-add) so **exactly one
+  verdict per muscle**. The previously-uncovered band `flat AND 1 < avgRIR < 3` maps explicitly to
+  HOLD. [L3-14]
+- **Precedence is encoded as control flow.** If any global gate fires (pain / deload / `adherence<0.6`),
+  it **short-circuits and suppresses all lower-precedence per-muscle volume *increases*** (holds and
+  reductions still allowed). New invariant: *no muscle may carry both a positive and a negative
+  `setDelta` in one `WeeklyAdjustment`; on conflict the higher-precedence negative wins.* The old
+  invariant named only deload; it now covers the adherence-driven cut too. [L3-6, ADR-001]
+- **Intensity branch is phase-aware.** "Push harder" no longer fires on a hard `avgRIR >= 3`; it compares
+  `avgRIR` to `minRIR(phase) + margin` and is gated off entirely in base and deload (where RIR 3 is the
+  prescription, not slacking). [L1-10]
+- **Engine write authority** — the weekly engine is the *sole committer* to `ProgramExercise`; the
+  per-session engine's load change is a *candidate* input it reconciles. See **ADR-001**. [L3-1]
+- **No double-disruption is enforced by a post-pass**, not a wish: after assembling `muscleChanges` and
+  candidate `rotations`, drop/defer any rotation whose target muscle has `setDelta < 0` or
+  `deloadRecommended` this week (rotate next week instead). It is now a tested invariant over the
+  `WeeklyAdjustment` output. [L3-7]
+- **Idempotency & trigger** — `setDelta` becomes an **absolute target** (`sets = 9`), the summary is
+  computed only from immutable logged data, and the write is guarded by a `WeeklyReviewRun` ledger keyed
+  on `(programId, weekNumber)`. Trigger is user-action with the week defined in the user's timezone.
+  See **ADR-003**, **ADR-004**. [L3-10, L2-7, L5-M3]
+- **High-`skillRequirement` plateau escape** — the per-exercise plateau→rotate branch gates on
+  `skillRequirement low OR weeksInProgram > skillGraceWindow`, so a confirmed plateau on a high-skill
+  lift eventually rotates/deloads instead of being held forever. [L3-M3]
+- **`fatigueLoad`** is used only as a relative within-user trend, not an absolute threshold. [L1-4]
+- **Aggregation layer** — the multi-table aggregation + e1RM regression behind the "thin wrapper" is
+  named as an explicit `lib/aggregation/` component with its own test budget and defined week-boundary
+  (timezone) semantics. [L2-5]

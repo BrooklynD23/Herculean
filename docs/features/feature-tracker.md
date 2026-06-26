@@ -166,3 +166,28 @@ Issues discovered during feature extraction that need specification:
 | Session-end summary screen not detailed | What exactly is shown? | Expand UIUX §3.3 |
 | Email notification system not specified | Weekly summary email mentioned in Business Case §6 | Email template + trigger spec |
 | No error/empty state specifications for analytics charts | UX gap | Add to UIUX §6 |
+
+---
+
+## Adversarial Review Amendments (2026-06-26)
+
+Adopted from the adversarial review (`docs/reviews/`). Cite register IDs; deeper decisions per ADR.
+
+- **§8 gaps are re-ranked** by (blocking phase, severity). The MVP-blockers — #1 split-selection logic,
+  #4 equipment vocabulary, #8 "complete week" trigger — must be resolved before their dependent sprints
+  (Sprint 0/1), not treated as flat with deferrable polish. [L4-5]
+- **New feature: Product analytics / event instrumentation** (Milestone 1) — without it none of the §3
+  success metrics are measurable. See **ADR-010**. [L4-1]
+- **Phase tags are single-valued per feature** (no "4-5"/"4+"/"1+" ranges); F-029 and F-030 tags are
+  reconciled with their milestone placement so the CLAUDE.md "1:1" claim holds. [L4-8, L4-9]
+- **F-002 split** into "schema + CI gate" (Sprint 1) and "catalog curation" (its own content track with
+  an explicit entry count + per-entry estimate); curation is content labor, not a one-line coding task.
+  Decide whether F-030 variant tooling is MVP-critical curation infrastructure (pull to M1) or genuinely
+  Phase 6. [L4-6, L4-9]
+- **F-016/F-022/F-023 reclassified** from "fast follow" to major post-MVP initiatives (own milestones);
+  affinity's explore/exploit + decay kept deterministic or escalated per ADR-011. [L4-10]
+- **DoD items get measurable proxies** (e.g. "<X s / <N taps to log a standard 3-set exercise"; "passes
+  axe a11y check + one-handed test on a 375px viewport"; "plan validity = automated checker over an
+  enumerated combination matrix") replacing "faster than a notes app" / "credible" / "readable". [L4-11]
+- **F-003 acceptance** is rewritten to a finite, enumerated combination matrix with a concrete validity
+  checklist, and is blocked on writing the split-selection spec first. [L4-3]

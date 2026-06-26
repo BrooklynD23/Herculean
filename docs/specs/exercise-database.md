@@ -173,3 +173,26 @@ The engines never "pick a random new exercise." Every change is a tag-justified 
 ## 9. Out of scope (this component)
 - Exercise demonstration video production (link out or static cues in v1).
 - User-generated exercises (Phase 6; would need its own moderation + tagging flow).
+
+---
+
+## Adversarial Review Amendments (2026-06-26)
+
+Adopted from the adversarial review (`docs/reviews/`). Cite register IDs; deeper decisions per ADR.
+
+- **`similarity()` is renormalized for the post-filter path.** Because candidates are pre-filtered to
+  `same movementPattern`, the 0.40 movementPattern term is constant and contributes zero ranking power;
+  the remaining six weights are renormalized to sum to 1.0 for same-pattern ranking (or a documented
+  same-pattern variant is provided). [L3-13]
+- **`muscleOverlap` cosine is guarded:** zero/empty emphasis vectors return 0 overlap (not NaN), and a
+  magnitude-aware metric (e.g. weighted Jaccard / 1−normalized-L1) is used so a half-emphasis subset
+  does not score as identical to a full-emphasis match. [L3-M4]
+- **This spec's extended `Exercise` is the canonical schema**; `Technical-Architecture.md` §5 is updated
+  to point at it (it previously lacked `slug` and ~18 engine-consumed fields). See **ADR-004**. [L2-1]
+- **Equipment vocabulary** — `Exercise.equipment` and `UserProfile.equipment` validate against one shared
+  `Equipment` enum, with an explicit `EquipmentProfile → Set<Equipment>` mapping. See **ADR-006**. [L2-10]
+- **Volume currency / MEV-MAV-MRV** — moved to the cited constants spec with a unified currency
+  (hard sets recommended); a starter per-muscle × per-experience landmark table is provided there as a
+  placeholder pending credentialed S&C sign-off. See **ADR-007**, **ADR-008**. [L1-1, L1-5]
+- **Seed/migration** — seeding is upsert-by-`slug`, environment-gated; runtime catalog reads default to
+  `where: { status: 'active' }` so `draft` variants never leak. [L2-M3]

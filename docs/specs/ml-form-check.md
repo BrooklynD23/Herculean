@@ -146,3 +146,22 @@ The *only* place ML touches progression: **offline calibration of constants**, n
 - **R&D-2:** held-out test set with subgroup slices; precision/calibration gates enforced in CI before any model promotion.
 - **Isolation test:** disabling the entire vision service leaves the training app fully functional (no hard dependency).
 - **Privacy test:** verify no raw frames are persisted/transmitted in the default on-device path.
+
+---
+
+## Adversarial Review Amendments (2026-06-26)
+
+Adopted from the adversarial review (`docs/reviews/`). Cite register IDs; deeper decisions per ADR.
+
+- **Privacy claim is reframed** from "architecturally guaranteed" to "policy + tested default path,"
+  backed by a hard CSP/runtime egress block on the vision path. Legal classification of stored pose
+  keypoints under BIPA / GDPR Art. 9 (plausibly biometric/special-category) is required *before* storing
+  them, with a DPIA and explicit consent/withdrawal/retention for opt-in training-data contributions.
+  See **ADR-008**. [L6-8]
+- **R&D-2 (learned fault detection) is explicitly out of MVP scope** and marked "requires separate
+  funding + a named data/bias budget" — it must not be used as a differentiator in the business
+  narrative while unfunded. The bias audit is defined operationally (named owner, benchmark set,
+  subgroup taxonomy via FST/body-size/sex/equipment/lighting, numeric parity threshold as a CI gate)
+  before any model ships. [L6-9]
+- **Coaching cues** carry the same credentialed-review gate and an "informational, not coaching"
+  disclaimer (negligent-instruction exposure independent of the prescription path). [L6-M4]

@@ -125,3 +125,30 @@ The real cost is **your time** and the **curation of the exercise database** —
 - **MVP success:** users generate a plan, log ≥2.5 workouts/week, and view their next prescription — i.e., the loop closes.
 - **Product-market fit signal:** week-4 retention >35% and unprompted "this actually adapts to me" feedback.
 - **Business viability:** freemium conversion high enough that monthly Pro revenue covers infra with margin — modest, but real, for a solo operator.
+
+---
+
+## Adversarial Review Amendments (2026-06-26)
+
+Adopted from the adversarial review (`docs/reviews/`). Cite register IDs; deeper decisions per ADR.
+
+- **Freemium line & pricing** — resolve with the principle *the free tier must not close the adaptive
+  loop on its own*; gate one clearly-adaptive hook as the conversion trigger (or move to flat sub).
+  Justify $7–9 feature-for-feature vs ≥2 named incumbents (Overload is web-only, no video/nutrition).
+  See **ADR-011**. [L6-2]
+- **Moat** — drop "explainability as moat" framing (the doc concedes rules are copyable); name one
+  defensible wedge (continuously-tuned substitution graph, switching-cost/history depth, or a niche) and
+  quantify it; treat explainability as a trust/conversion feature. See **ADR-011**. [L6-1]
+- **Time-to-value** — re-baseline the PMF signal off the W4 cliff (W8/W12) or engineer a day-1 projected
+  aha; the differentiator is otherwise dormant in week 1. [L6-3]
+- **Validation** — separate the two validity questions: a larger automated cohort (state the N/CI) for
+  "does the loop retain?", and replaying the concierge's manual decisions through the actual engine for
+  "does the logic match a coach?" — N=10–20 cannot read a 35% retention target. [L6-4]
+- **Curation** — scope a *minimum viable catalog* for launch (e.g. 1–2 splits, full-gym + dumbbell-only,
+  ~40–60 exercises) with credentialed S&C sign-off on contraindication/joint-stress tags as a gate, not
+  aspirational breadth. See **ADR-008**. [L6-5]
+- **GTM** — add CAC/LTV + at least one repeatable channel beyond launch-spike organic; decide
+  deliberately how much engine logic to publish (transparency vs giving away the copyable asset);
+  specify the email/retention system. [L6-12]
+- **Monetization billing** — add a billing spec (Stripe/Paddle as merchant-of-record for PCI + tax),
+  refund/cancellation policy, and fold processor fees into the margin math. [L6-M3]

@@ -230,3 +230,20 @@ Milestones mapped to the 6-phase roadmap from the PRD. Each milestone groups fea
 | **Security** | Auth on every server action; row-level checks; Zod validation at boundaries |
 | **Privacy** | Minimal PII (email + training data); export + delete capability (GDPR-friendly) |
 | **Health disclaimer** | Training suggestions, not medical advice; pain → swap + professional-input nudge |
+
+---
+
+## Adversarial Review Amendments (2026-06-26)
+
+Adopted from the adversarial review (`docs/reviews/`). Cite register IDs; deeper decisions per ADR.
+
+- **Per-milestone kill/pivot/rollback criteria** are added (the plan previously had only forward Ship
+  Gates, no off-ramp). E.g. M3 gate: "double-progression reproduces the golden table AND ≥X of Y dogfood
+  weeks felt correct, else freeze and revise the progression model before M4." Highest-leverage
+  scope-governance fix for a solo bet on the engine being right. [L4-M1]
+- **M3 deload is explicitly scoped** as "v1 e1RM-slope-only, to be superseded by F-016 signals," so the
+  expected M4 rework is budgeted rather than a hidden backward dependency. [L4-M2]
+- **Sprint-0/1 blockers** added ahead of dependent sprints: equipment-vocabulary enum (ADR-006), stack
+  lock (ADR-005), split-selection spec (L4-3), and the constants spec (ADR-007).
+- **Monetization timing** — the plan acknowledges that 100% of paid value currently sits in the latest,
+  least-certain milestones (M4–5); see ADR-011 for pulling a paid hook earlier or accepting the risk. [L4-M4]
