@@ -2,7 +2,7 @@
 
 **Status:** Draft v1
 **Scope:** Page-by-page screens, component breakdown, visual direction, key interactions
-**Companion to:** 01-PRD.md, 02-Technical-Architecture.md, 03-Business-Case.md
+**Companion to:** [PRD](PRD.md), [Technical Architecture](Technical-Architecture.md), [Business Case](Business-Case.md)
 
 ---
 

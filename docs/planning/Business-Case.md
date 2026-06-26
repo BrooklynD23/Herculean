@@ -2,7 +2,7 @@
 
 **Status:** Draft v1
 **Framing:** Solo builder shipping an MVP, with a path to a small product business
-**Companion to:** 01-PRD.md, 02-Technical-Architecture.md, 04-UIUX-Spec.md
+**Companion to:** [PRD](PRD.md), [Technical Architecture](Technical-Architecture.md), [UI/UX Spec](UIUX-Spec.md)
 
 ---
 
