@@ -2,7 +2,7 @@
 
 **Status:** Draft v1
 **Scope:** MVP through Phase 5
-**Companion to:** 01-PRD.md, 03-Business-Case.md, 04-UIUX-Spec.md
+**Companion to:** [PRD](PRD.md), [Business Case](Business-Case.md), [UI/UX Spec](UIUX-Spec.md)
 
 ---
 
@@ -356,3 +356,33 @@ model SetLog {
 7. `computeAnalytics()` + Recharts dashboards. **← Phase 5**
 
 Unit-test the engine modules (3.2–3.5) *before* wiring UI. They are the product.
+
+---
+
+## Adversarial Review Amendments (2026-06-26)
+
+Adopted from the adversarial review (`docs/reviews/`). Cite register IDs; deeper decisions per ADR.
+
+- **Data model completion** — the §5 schema is extended to store what the engines actually read/produce:
+  the canonical `Exercise` (from `specs/exercise-database.md` §3, incl. `slug` + all engine fields),
+  plus new `Technique`, `Affinity`, `UserExerciseExclusion`, `SubstitutionLog`, `WeeklyReviewRun`
+  models; `ProgramExercise` gains `tier`/`weeksSinceRotation`/`rotatedFromSlug`/`candidateNextWeight`;
+  `UserProfile` gains `unitSystem`; persisted decisions gain `engineVersion`; `SetLog`/`WorkoutLog` gain
+  `clientId` (idempotency key) + `updatedAt` + a unique `(workoutLogId, exerciseId, setNumber)`.
+  Exercise is referenced by `slug` (or upsert-by-slug preserving `id`). See **ADR-004**.
+  [L2-1, L2-2, L2-3, L2-4, L2-7, L2-8, L2-9, L2-11, L2-12]
+- **Stack lock & isolation** — Auth/DB forks are resolved before build-order step 1; local = Postgres
+  (not SQLite, which lacks `String[]`/`Json`); row isolation is a tested convention (RLS or a mandatory
+  `assertOwns…(userId,id)` repository guard), with `userId` denormalized onto nested program rows to
+  prevent IDOR on `programExerciseId`. See **ADR-005**. [L2-14, L2-M4]
+- **Trigger & idempotency** — weekly review is user-triggered for v1 ("no background jobs"); a
+  `WeeklyReviewRun` ledger makes the durable write idempotent. See **ADR-003**. [L2-6, L2-7]
+- **Ops gaps added:** env-var inventory + `.env.example` (service-role keys server-only); pooled
+  connection URL + `directUrl` for migrations + `globalThis` Prisma singleton; a decision-log sink +
+  Sentry from first engine deploy + PII/health-data scrubbing in logs; rate limiting on auth + mutation
+  endpoints. [L2-M1, L2-M2, L2-M6, L2-M5]
+- **Safety/privacy** — §7's "minimal PII" is corrected to "health-adjacent / special-category"; ToS,
+  Privacy Policy, lawful basis, retention, export format, deletion propagation, age gate, sub-processor
+  DPAs and a breach runbook are specified as launch blockers. See **ADR-008**. [L6-10, L6-M6]
+- **Engine constants** — a cited `engine-constants` spec / `lib/engine/config.ts` centralizes
+  MEV/MAV/MRV, thresholds, weights, decay params (input to golden tests). See **ADR-007**. [L2-13]

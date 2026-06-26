@@ -186,3 +186,23 @@ The reference app (Jeff Nippard style) tracks calories/protein/macros. For v1 th
 - **Phase 6 (post-MVP) — Nutrition module + next-block generation + PWA.**
 
 Ship Phases 1–3 as the true MVP; 4–5 are the "this is clearly better than a static app" moment.
+
+---
+
+## Adversarial Review Amendments (2026-06-26)
+
+Adopted from the adversarial review (`docs/reviews/`). Cite register IDs; deeper decisions per ADR.
+
+- **RIR phase table is reconciled** to a single source of truth shared with `specs/progressive-overload.md`
+  (single scalar floors per phase, no ranges); the spec and PRD §8 no longer disagree. [L1-3]
+- **e1RM clarification** — estimated 1RM is a derived progress *trend* indicator, never a prescription
+  input or a max-test requirement (forestalls the false "%1RM non-goal violation" reading). [L4-12]
+- **Cold-start / time-to-value** — §11 risks acknowledge the circular retention↔logging↔engine
+  dependency and the W4-cliff mismatch: the adaptive "magic" lands at/after week 4, so an early
+  day-1 *projected* progression aha is added to make value felt before data accrues. See **ADR-011**.
+  [L4-7, L6-3]
+- **Success metrics** — the numeric targets are demoted from pass/fail Ship Gates to directional
+  hypotheses until product-analytics instrumentation exists to measure them. See **ADR-010**. [L4-1, L4-2]
+- **Personas** — the boundary between secondary persona "Returning Rachel" and the "total novice"
+  anti-persona is defined explicitly (returning lifters with a prior training base; not never-trained
+  users), and onboarding routes accordingly. [L4-M3]

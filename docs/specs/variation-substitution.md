@@ -121,3 +121,31 @@ Reason examples: *"Swapped to machine incline press — same pushing pattern, lo
 - **Stagger invariant:** across a generated program, no two tiers rotate in the same week.
 - **Coverage property:** for any active exercise × equipment profile, ≥1 valid candidate exists (shared with Sub-Spec 01's runtime guarantee).
 - **Determinism:** same inputs ⇒ same chosen swap.
+
+---
+
+## Adversarial Review Amendments (2026-06-26)
+
+Adopted from the adversarial review (`docs/reviews/`). Cite register IDs; deeper decisions per ADR.
+
+- **Coverage outranks "never again."** A hard exclude is honored only while another viable option
+  remains in a required pattern; excluding the last option auto-downgrades it to "strongly
+  down-weighted" and re-admits the least-disliked option with an explicit reason. The FILTER never
+  returns ∅ for a required pattern. See **ADR-002**. [L3-9]
+- **`status` filter** — the substitution FILTER excludes `status != 'active'` exercises, so a deprecated
+  exercise is never returned as a swap target, and a mid-program deprecation triggers a substitution at
+  the next weekly review rather than silently continuing. [L2-9]
+- **Plateau vs rotation are decoupled.** Accessories (and any tier whose window is shorter than the
+  plateau window) rotate on **staleness (calendar)**, never on plateau detection — plateau is reserved
+  for anchors/slow secondaries where ≥3 same-slug exposures can accumulate. Exposures reset on a swap
+  (do not persist across a same-pattern rotation). [L3-5]
+- **Rotation windows** use non-overlapping nominal cadences (e.g. anchor 8 / secondary 5 / accessory 3
+  weeks within their ranges) so the "at most one tier turns over per week" stagger invariant is
+  constructible for all supported timeframes. [L1-9]
+- **Safety** — the pain trigger pins the disclaimer + professional-input nudge **into this spec** (not
+  only UI prose) and offers **STOP/rest as a first-class option**, not only a swap; retention framing is
+  removed from safety copy. Contraindication/joint-stress tags require credentialed S&C sign-off before
+  they drive a swap. See **ADR-008**. [L6-7, L6-5]
+- **Rotation state** (`tier`, `weeksSinceRotation`, `rotatedFromSlug`) is persisted on
+  `ProgramExercise`; the substitution/decision log feeds affinity's swap-away signal. See **ADR-004**.
+  [L2-3, L2-4]

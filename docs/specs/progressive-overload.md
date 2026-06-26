@@ -176,3 +176,52 @@ The engine must be the most-tested code in the repo.
 
 ## 11. Why no ML here (explicit)
 Progression is a domain with well-understood rules, high stakes for trust, and a hard requirement to explain decisions. A deterministic rule engine is *more* defensible than a model: it's auditable, testable, and the `reason` strings double as the product's trust mechanism and marketing. ML belongs in form-checking and, much later, in tuning the *parameters* of these rules from aggregate outcomes — never in replacing the rules outright. See Sub-Spec 04.
+
+---
+
+## Adversarial Review Amendments (2026-06-26)
+
+Adopted from the adversarial review (`docs/reviews/`). Each item cites its register ID; deeper
+decisions are deferred to the referenced ADR. These supersede the prose above where they conflict.
+
+**Per-session decision tree (Algorithm A)**
+- **`minRIR(phase)` is a scalar, not a range** — intensification `minRIR = 1` (was "0–1"). Load only
+  increases when `every set.rir >= minRIR(phase)` with `minRIR ≥ 1` in *all* phases (never reward
+  grinding to RIR 0 with more load). The phase table is reconciled to a single source of truth shared
+  with PRD §8 (PRD is updated to match). [L1-3, L3-11]
+- **Add Step 0 — phase gate:** `if phase == deload → apply deload prescription / hold, STOP`. The
+  per-session tree previously had no deload gate, so it could increase load mid-deload, contradicting
+  the weekly tree. [L3-11]
+- **Increase gates on `min(set.reps) >= repMax` (all working sets), not `median`.** `median` masks a
+  collapsed final set. `add_rep` fires when the session is progressing in reps but not all sets are at
+  the top; HOLD is reserved for genuinely stagnant sessions. Interval inclusivity is now explicit. [L1-8, L3-2]
+- **Reduce requires a strict majority** below `repMin` (`> ceil(targetSets/2)`), and the §8 outlier
+  rule ("treat a lone low set as a failed set; hold") is wired into the tree as a step *before* reduce —
+  so one bad set in a 2-set scheme holds, it does not deload the weight. [L3-3]
+- **`round_to_increment` direction is specified:** reduce/deload → **floor** (always strictly lowers by
+  ≥1 increment, never a no-op); increase → nearest but never less than +1 increment. Deload always
+  lowers load by ≥1 increment even when the percentage rounds to zero. [L3-12]
+- **The 7% e1RM cap is wired into the tree as Step 3b** (after computing `nextWeight`): if the projected
+  e1RM jump > 7%, cap to the largest increment keeping the jump ≤7% (or hold) and set `confidence=low`.
+  It is no longer a sidecar with no insertion point. [L3-M1]
+- **Sparse-data handling:** the sparse gate is defined over *completed* sets, not merely logged rows;
+  incomplete-but-logged sets are excluded from both the count and the decision. An **INCREASE**
+  decision additionally requires a near-full completed set count (not just `ceil(targetSets/2)`), so a
+  half-logged session cannot drive a load increase. [L1-M2, L3-4, L3-M5]
+- **Pain gate:** `painReported` is *derived* from a per-joint severity threshold (not a raw whole-session
+  boolean) and swaps only the flagged movement, per ADR-008's safety model. [L3-M2]
+
+**e1RM (Algorithm B)** — `effectiveReps` is capped (~12) before Epley/Brzycki; e1RM is explicitly a
+low-precision **trend** indicator, never a hard gate; autoregulated sets are tagged so they are excluded
+from the trend/plateau signals they would otherwise pollute. [L1-2, L1-12, L1-M4]
+
+**Plateau & deload** — Plateau requires ≥3 exposures **and** a minimum calendar window, with `e1RMSlope`
+defined to return null (→ not-plateau) for n<3 points; plateau detection is decoupled from accessory
+rotation (accessories rotate on staleness, not plateau — see ADR-001/variation-substitution). The
+anchor-plateau deload trigger uses a rolling 2-week window. `fatigueLoad` is demoted to a relative
+within-user trend signal (no absolute threshold) pending a defensible metric. **Deload re-entry:** the
+engine restores the pre-deload working load after the deload week (it does not re-progress from the
+reduced load). [L1-6, L1-M1, L1-M3, L3-5, L1-4]
+
+**Constants** — MEV/MAV/MRV and all thresholds move to the cited constants spec per **ADR-007**;
+fractional vs hard-set volume currency is unified there. [L1-1, L1-5, L2-13]

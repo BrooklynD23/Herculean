@@ -2,7 +2,7 @@
 
 **Status:** Draft v1
 **Scope:** Page-by-page screens, component breakdown, visual direction, key interactions
-**Companion to:** 01-PRD.md, 02-Technical-Architecture.md, 03-Business-Case.md
+**Companion to:** [PRD](PRD.md), [Technical Architecture](Technical-Architecture.md), [Business Case](Business-Case.md)
 
 ---
 
@@ -156,3 +156,39 @@ Complete final session of the week → review screen summarizing the week + any 
 - **Onboarding:** the current question only → progress through steps.
 
 Keep the hero data huge, everything else quiet. The app should feel like a focused training partner, not a dashboard you have to manage.
+
+---
+
+## Adversarial Review Amendments (2026-06-26)
+
+Adopted from the adversarial review (`docs/reviews/`). Cite register IDs; deeper decisions per ADR.
+
+- **Reason hierarchy & density (new §)** — surface `summaryHeadline` as the hero per screen; group
+  reasons by muscle/exercise, collapse-by-default, cap visible count with "show N more", dedup identical
+  reasons, and weight visually by severity (deload/pain > volume > rotation). Prevents the weekly
+  screen's 10–15 uniform banners from inverting "explain everything" into noise. [L5-3]
+- **Deload-offer flow (new §)** — specify the offer modal (trigger, reason copy, accept/snooze) and
+  **define snooze semantics**: snooze defers one session and re-offers, max N snoozes then a soft volume
+  trim (non-silent). A *scheduled phase* deload is informational, not freely snoozable. [L5-4]
+- **Workout-card thumb-zone layout (new §)** — primary (Complete + effort) in the bottom reachable band;
+  pain/substitute/note demoted to overflow, never adjacent to Complete; the pain flag requires a confirm
+  ("this pauses progression and offers a swap"); the SubstituteSheet cannot auto-appear over Complete.
+  Resolves the accidental-pain-flag-forces-swap failure. [L5-8]
+- **Failure states are designed, not just named** — for each of empty/sparse/confidence-low/deload/
+  stall/pain/complete: trigger, component, placement, and sample copy. Sparse/confidence-low is treated
+  as the first-run hero state (it is 100% of every new user's first 2–3 weeks). [L5-2]
+- **First-session / no-history** — the SetRow shows the engine's conservative starting estimate as the
+  pre-fill with a "starting estimate — adjust" hint and a "first time on this" note in place of the
+  "last:" line; inline starting-weight entry for users who skipped onboarding's optional step. [L5-M4]
+- **Durability & failure UX** — each set is persisted locally (IndexedDB) on complete with background
+  sync and an "unsynced" state, so a mid-workout tab/app kill in a gym dead zone does not lose the
+  session; every write surface (set complete, plan generation, weekly confirm) gets loading/error/retry
+  states. A minimal offline-write guarantee is pulled from P2 into P0/P1. [L5-M1, L5-M2]
+- **"Repeat last set"** copies weight+reps only — **not RIR** (which would fabricate the engine's primary
+  signal); whether it also completes the set is specified. Analytics charts get empty/loading/error
+  states. [L5-9]
+- **RIR control & accessibility** — the discrete, decision-critical RIR input uses a labeled segmented
+  control (or 3-chip easy/hard/max), not a drag-slider; WCAG 2.1 AA is an explicit target with non-color
+  state cues and keyboard operability. See **ADR-009**, **ADR-008**. [L5-7, L6-M5]
+- **Onboarding** — a minimal-viable path (Goal + Experience + Days + Equipment → generate) with the
+  other steps as post-generation refinements; searchable injury chips instead of free-text. [L5-5]
