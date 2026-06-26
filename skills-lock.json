@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "idea-finder": {
+      "source": "zhenya-vlasov/idea-finder",
+      "sourceType": "github",
+      "skillPath": "skills/idea-finder/SKILL.md",
+      "computedHash": "9acf3c1c97fcaddead9d5deaccb20bed5e89bcbf5f2d7c2110ec452cf97cdcfd"
+    }
+  }
+}
